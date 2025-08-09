@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anastazja & Wojtek — Strona Główna</title>
+  <meta name="description" content="Anastazja & Wojtek — prywatna strona między Świadkami a Parą Młodą." />
+  <!-- Fonty: Cinzel (nagłówki) + Source Sans 3 (treść) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hotspot: najedź lewą krawędź, aby wysunąć menu -->
+  <div class="edge-hotspot" aria-hidden="true"></div>
+
+  <!-- Wysuwane boczne menu z kategoriami (linki do podstron) -->
+  <aside class="side-nav" aria-label="Główna nawigacja">
+    <button class="nav-handle" aria-label="Pokaż menu" aria-expanded="false">☰ Menu</button>
+    <nav class="nav-groups" aria-label="Kategorie">
+      <ul class="root-cats">
+        <li><a href="listagosci.html">Lista Gości</a></li>
+        <li><a href="dzien-przed.html">Dzień przed</a></li>
+        <li><a href="ceremonia.html">Ceremonia</a></li>
+        <li><a href="przyjecie.html">Przyjęcie</a></li>
+        <li><a href="dzien-po.html">Dzień po</a></li>
+        <li><a href="informacje.html">Informacje praktyczne</a></li>
+        <li><a href="swiadkowie.html">Dla Świadków</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Strona główna: powitanie (bez RSVP) -->
+  <header class="hero">
+    <div class="hero-inner gradient-border">
+      <h1 class="names">Anastazja <span class="amp">&</span> Wojtek</h1>
+      <hr class="gold-divider" />
+      <p class="tagline">Przestrzeń współpracy między Świadkami a Parą Młodą</p>
+
+      <div class="dateplace" aria-label="Data i miejsce">
+        <span class="date">00.00.2025</span>
+        <span class="sep">•</span>
+        <span class="place">Miejsce / Miejscowość</span>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn" id="openMenuBtn" type="button" aria-controls="menu">Zobacz kategorie</button>
+      </div>
+    </div>
+  </header>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Anastazja &amp; Wojtek</p>
+  </footer>
+
+  <script>
+    // Rok w stopce
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Obsługa wysuwanego menu
+    const sideNav = document.querySelector('.side-nav');
+    const handle  = document.querySelector('.nav-handle');
+    const openBtn = document.getElementById('openMenuBtn');
+
+    function toggleMenu(forceOpen = null){
+      const willOpen = forceOpen === null ? !sideNav.classList.contains('force-open') : forceOpen;
+      sideNav.classList.toggle('force-open', willOpen);
+      handle.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    handle.addEventListener('click', () => toggleMenu());
+    openBtn.addEventListener('click', () => toggleMenu(true));
+  </script>
+</body>
+</html>

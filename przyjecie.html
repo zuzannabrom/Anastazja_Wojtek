@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Przyjęcie — Anastazja & Wojtek</title>
+  <meta name="description" content="Kategoria Przyjęcie — przegląd podkategorii i podstron." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Skrócone hero bez ramki */
+    .hero-small {
+      padding: 40px 16px 20px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .hero-small .names {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="edge-hotspot" aria-hidden="true"></div>
+
+  <!-- Menu boczne -->
+  <aside class="side-nav" aria-label="Główna nawigacja">
+    <button class="nav-handle" aria-label="Pokaż menu" aria-expanded="false">☰ Menu</button>
+    <nav class="nav-groups" aria-label="Kategorie">
+      <ul class="root-cats">
+        <li><a href="listagosci.html">Lista Gości</a></li>
+        <li><a href="index.html">← Strona główna</a></li>
+        <li><a href="dzien-przed.html">Dzień przed</a></li>
+        <li><a href="ceremonia.html">Ceremonia</a></li>
+        <li><a href="przyjecie.html" aria-current="page">Przyjęcie</a></li>
+        <li><a href="dzien-po.html">Dzień po</a></li>
+        <li><a href="informacje.html">Informacje praktyczne</a></li>
+        <li><a href="swiadkowie.html">Dla Świadków</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Mały hero bez ramki -->
+  <header class="hero-small">
+    <h1 class="names">Przyjęcie</h1>
+    <hr class="gold-divider" />
+    <p class="tagline">Podkategorie i podstrony</p>
+  </header>
+
+  <!-- Wysuwane listy podkategorii -->
+  <main class="content" aria-label="Podkategorie Przyjęcia">
+    <section class="panels">
+      <details class="panel" open>
+        <summary>
+          <span>Przestrzeń i technika</span>
+          <span class="chev">▸</span>
+        </summary>
+        <ul class="sub-cats">
+          <li><a href="sala.html">Sala & układ stołów</a></li>
+          <li><a href="oswietlenie.html">Oświetlenie & technika</a></li>
+          <li><a href="strefy.html">Strefy tematyczne / chillout</a></li>
+          <li><a href="plan-wieczoru.html">Plan wieczoru</a></li>
+        </ul>
+      </details>
+
+      <details class="panel" open>
+        <summary>
+          <span>Kuchnia i serwis</span>
+          <span class="chev">▸</span>
+        </summary>
+        <ul class="sub-cats">
+          <li><a href="menu.html">Menu & degustacje</a></li>
+          <li><a href="tort.html">Tort & słodki stół</a></li>
+          <li><a href="bar.html">Bar & koktajle</a></li>
+        </ul>
+      </details>
+
+      <details class="panel" open>
+        <summary>
+          <span>Muzyka i atrakcje</span>
+          <span class="chev">▸</span>
+        </summary>
+        <ul class="sub-cats">
+          <li><a href="muzyka.html">Muzyka / DJ</a></li>
+          <li><a href="atrakcje.html">Atrakcje wieczoru</a></li>
+          <li><a href="pierwszy-taniec.html">Pierwszy taniec</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Anastazja &amp; Wojtek</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const sideNav = document.querySelector('.side-nav');
+    const handle  = document.querySelector('.nav-handle');
+    function toggleMenu(forceOpen = null){
+      const willOpen = forceOpen === null ? !sideNav.classList.contains('force-open') : forceOpen;
+      sideNav.classList.toggle('force-open', willOpen);
+      handle.setAttribute('aria-expanded', String(willOpen));
+    }
+    handle.addEventListener('click', () => toggleMenu());
+  </script>
+</body>
+</html>

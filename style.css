@@ -1,0 +1,276 @@
+/* ===============================
+   BIAŁO–ZŁOTY STYL ELEGANCKI (CINZEL)
+   =============================== */
+:root{
+  --gold-light: #e0c36c;    /* jasne złoto */
+  --gold-dark: #c5a253;     /* ciemniejsze złoto */
+  --black: #1a1a1a;         /* elegancka czerń */
+  --bg: #ffffff;            /* biel */
+  --text: #222;
+  --muted: #666;
+
+  --shadow: 0 8px 20px rgba(0,0,0,.05);
+}
+
+/* Reset & typografia */
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family: "Source Sans 3", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+::selection{ background: rgba(224,195,108,.25); }
+
+/* ===============================
+   Gradientowa obramówka
+   =============================== */
+.gradient-border{
+  position: relative;
+  background: var(--bg);
+}
+.gradient-border::before{
+  content:"";
+  position: absolute; inset: 0;
+  padding: 2px; /* grubość ramki */
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===============================
+   Paseczek gradientowy złoto–biały
+   =============================== */
+.gold-divider {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--gold-light) 0%,
+    var(--bg) 50%,
+    var(--gold-light) 100%
+  );
+  border: none;
+  margin: 20px auto;
+}
+
+/* ===============================
+   Menu boczne
+   =============================== */
+.edge-hotspot{
+  position: fixed; inset: 0 auto 0 0; width: 10px; z-index: 30;
+}
+
+.side-nav{
+  position: fixed; top: 0; left: 0; height: 100dvh; width: 320px;
+  transform: translateX(-260px);
+  transition: transform .45s ease;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 16px 12px 24px;
+  z-index: 40;
+  border-right: 2px solid transparent;
+  background-clip: padding-box;
+}
+.side-nav .nav-handle{
+  position: absolute; top: 20px; right: -90px;
+  padding: 12px 20px;
+  background: var(--bg);
+  color: var(--black);
+  font-weight: 600;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+.side-nav:hover,
+.edge-hotspot:hover + .side-nav,
+.side-nav.force-open{ transform: translateX(0); }
+
+.nav-groups{ margin-top: 56px; height: calc(100% - 56px); overflow: auto; padding-right: 6px; }
+
+.root-cats{
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+}
+.root-cats a{
+  display: block; padding: 14px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.root-cats a:hover{
+  color: var(--black);
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ===============================
+   Hero (powitanie)
+   =============================== */
+.hero{
+  min-height: 100dvh;
+  display:grid; place-items:center;
+  text-align:center;
+  padding: 88px 16px 72px;
+  background: var(--bg);
+  position: relative;
+}
+.hero-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px;
+}
+.hero-inner.gradient-border::before{ border-radius: 0; }
+
+.names{
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--black);
+  display: inline-block;
+}
+.amp{
+  margin: 0 8px;
+  color: var(--gold-dark);
+}
+
+.tagline{
+  font-family: "Cinzel", serif;
+  font-weight: 400;
+  font-size: clamp(16px, 2vw, 22px);
+  letter-spacing: .5px;
+  color: var(--black);
+  margin: 12px 0 22px;
+}
+
+.dateplace{
+  display:inline-flex; gap:10px; align-items:center;
+  font-weight:600; color: var(--black);
+  background: var(--bg);
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.cta-row{
+  margin-top: 22px;
+  display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center;
+}
+.btn{
+  padding:12px 18px;
+  font-weight:600;
+  color: var(--black);
+  background: var(--bg);
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: background .25s ease, color .25s ease;
+}
+.btn:hover{
+  background: var(--gold-light);
+  color: var(--black);
+}
+.btn-primary{
+  background: var(--gold-light);
+  border: none;
+}
+.btn-primary:hover{
+  background: var(--gold-dark);
+  color: #fff;
+}
+
+/* ===============================
+   Stopka
+   =============================== */
+.footer{
+  position: absolute; bottom: 20px; left: 0; right: 0;
+  text-align: center; color: var(--muted);
+}
+
+/* ===============================
+   Responsywność
+   =============================== */
+@media (max-width: 480px){
+  .side-nav{ width: 290px; transform: translateX(-240px); }
+  .side-nav .nav-handle{ right: -82px; }
+}
+
+
+/* 1) Globalne linki – elegancko, bez podkreśleń */
+a{ color: inherit; text-decoration: none; }
+a:hover{ text-decoration: none; }
+
+/* 2) Kontener treści bliżej góry i bez kolizji ze stopką */
+.content{ padding-top: 12px; padding-bottom: 96px; }
+
+/* 3) Styl dla rozwijanych paneli (Przyjęcie → podkategorie) */
+.panels{
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+details.panel{
+  background: var(--bg);
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(var(--bg), var(--bg)),
+    linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+details.panel summary{
+  list-style: none;
+  user-select: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--black);
+}
+details.panel summary::-webkit-details-marker{ display:none; }
+.chev{ transition: transform .2s ease; }
+details[open] .chev{ transform: rotate(90deg); }
+
+.sub-cats{
+  margin: 0;
+  padding: 10px 12px 14px;
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  border-top: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+}
+.sub-cats a{
+  display: block;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--bg), var(--bg)),
+    linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  font-weight: 600;
+  color: var(--text);
+  transition: background .25s ease, color .25s ease;
+}
+.sub-cats a:hover{
+  background: rgba(224,195,108,.05);
+  color: var(--black);
+}
+
